@@ -113,7 +113,7 @@ function refreshInstall(){
   $('#download').hidden=!release;
   $('#download').href=asset?.browser_download_url||repo+'/releases/latest';
   $('#download').textContent=asset?'Download .'+filename.split(/(?:_all|noarch|any)\./).pop():'Browse release files';
-  $('#instruction').textContent=asset?'Run this in your download folder.':(release?'No matching file was found in the latest release. Check the release files first. ':'')+'Replace VERSION with the version in the downloaded filename and run this from its folder.';
+  $('#instruction').textContent=asset?'Run this in your download folder.':(release?'Find the package in the release files. ':'')+'Replace VERSION with the version in the downloaded filename and run this from its folder.';
   $('#command').textContent=cfg.command+' ./'+filename;
   $('#copycmd').hidden=!asset;
   $('#copymsg').textContent='';
@@ -131,22 +131,24 @@ $('#copycmd').onclick=async()=>{
 };
 $('#distro').onchange=refreshInstall;
 refreshInstall();
-// Only a public, stable GitHub release can activate downloads. No account or API key is used.
+// Prefer the public release list published with the signed feeds. Visitors
+// can still use the Releases page if the live API is unavailable.
 async function checkRelease(){
-  try{
-    const response=await fetch('https://api.github.com/repos/petrandr/deskring/releases/latest',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6000)});
-    if(response.status===404)return;
-    if(!response.ok)throw Error('Release unavailable');
-    const data=await response.json();
-    if(data.prerelease||data.draft||!Array.isArray(data.assets)||!data.html_url?.startsWith(repo+'/releases/tag/'))return;
-    release=data;
-    $('#availability').textContent='Available for Linux';
-    $('#releaseinfo').textContent='Choose your distribution to get the latest Linux release and installation instructions.';
-    $('#source').hidden=false;
-    refreshInstall();
-  } catch {
-    $('#availability').textContent='For Linux';
-    $('#releaseinfo').textContent='The first Linux release is planned for GitHub. We couldn’t verify download availability right now. You can still preview the installation steps.';
+  $('#availability').textContent='Available for Linux';
+  $('#releaseinfo').textContent='Choose your distribution to get the latest Linux release and installation instructions.';
+  $('#source').hidden=false;
+  release={assets:[]};
+  refreshInstall();
+  for(const endpoint of ['release.json','https://api.github.com/repos/petrandr/deskring/releases/latest']){
+    try{
+      const response=await fetch(endpoint,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6000)});
+      if(!response.ok)continue;
+      const data=await response.json();
+      if(data.prerelease||data.draft||!Array.isArray(data.assets)||!data.html_url?.startsWith(repo+'/releases/tag/'))continue;
+      release=data;
+      refreshInstall();
+      return;
+    } catch { /* Continue to the public fallback. */ }
   }
 }
 checkRelease();
