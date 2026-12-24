@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfdf9">
+  <title>Deskring | Android calls, texts and notifications on Linux</title>
+  <meta name="description" content="Answer calls and send texts on your Linux desktop over Bluetooth. Deskring is free, open source and works without a cloud account.">
+  <meta property="og:title" content="Deskring — Your phone, on your desktop.">
+  <meta property="og:description" content="Take your Android calls, text messages and notifications to Linux.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://petrandr.github.io/deskring/">
+  <meta property="og:url" content="https://petrandr.github.io/deskring/">
+  <meta property="og:image" content="https://petrandr.github.io/deskring/home-light.png">
+  <meta property="og:image:alt" content="Deskring on Linux showing favorite contacts, call reminders and text messages">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="alpine.webp" as="image">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M20.5 5.5a5.35 5.35 0 0 0-7.5 0l-1 1-1-1a5.35 5.35 0 0 0-7.5 7.6L12 21l8.5-7.9a5.4 5.4 0 0 0 0-7.6Z"/></symbol>
+  <symbol id="get" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path fill="currentColor" stroke="none" d="M10 7.9v8.2l6.5-4.1Z"/></symbol>
+  <symbol id="bt" viewBox="0 0 24 24"><path d="M6 17 17 7l-6-5v20l6-5L6 7"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c2.6 2 6 3.2 8 3.4v6.2C20 16.8 16 20 12 22c-4-2-8-5.2-8-10.4V5.4C6 5.2 9.4 4 12 2Z"/><path d="m8.6 11.9 2.2 2.2 4.7-4.7"/></symbol>
+  <symbol id="opensource" viewBox="0 0 24 24"><path d="m8.5 20.9 2.3-6.2a3.1 3.1 0 1 1 2.4 0l2.3 6.2a9.7 9.7 0 1 0-7 0Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="icon.svg" alt="" width="44" height="44">Deskring</a>
+    <nav id="nav" aria-label="Main"><a href="#features">Features</a><a href="#install">Installation</a><a href="#faq">FAQ</a></nav>
+    <a class="support button" href="https://ko-fi.com/petrosandreou" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#heart"/></svg>Support<span> Deskring</span></a>
+    <button class="toggle" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><svg><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="headline">
+    <div class="wrap intro">
+      <div class="pitch">
+        <!-- Tux by Larry Ewing, drawn with The GIMP. Vector artwork distributed with Inkscape. -->
+        <div class="badge"><img width="18" height="21" alt="" src="linux.png"><span id="availability">Coming soon for Linux</span></div>
+        <h1 id="headline">Your phone,<br>on your <em>desktop.</em></h1>
+        <p>Answer calls, send texts and see notifications from your Android phone, right on your Linux desktop.</p>
+        <div class="actions">
+          <a href="#install" class="button primary"><svg aria-hidden="true"><use href="#get"/></svg><span id="cta">Get Deskring</span></a>
+          <button class="button secondary" id="start"><svg aria-hidden="true"><use href="#play"/></svg>Take a tour</button>
+        </div>
+      </div>
+      <button class="showcase" aria-label="View Deskring screenshots">
+        <img class="home" src="home-light.png" width="1720" height="1280" alt="Deskring home showing favorite contacts, missed calls and new messages" fetchpriority="high">
+        <img class="incoming" src="incoming.png" width="720" height="1146" alt="Incoming call from Olivia Martin" fetchpriority="high">
+      </button>
+    </div>
+  </section>
+  <section class="highlights wrap" aria-label="At a glance">
+    <article><div class="bubble"><svg aria-hidden="true"><use href="#bt"/></svg></div><div><h2>Works over Bluetooth</h2><p>Call and text without installing anything on your phone.</p></div></article>
+    <article><div class="bubble"><svg aria-hidden="true"><use href="#shield"/></svg></div><div><h2>Private by design</h2><p>Your data stays on your devices. No account, cloud or tracking.</p></div></article>
+    <article><div class="bubble"><svg aria-hidden="true"><use href="#opensource"/></svg></div><div><h2>Free and open source</h2><p>Use, change and share Deskring under the GPLv3 license.</p></div></article>
+  </section>
+  <section id="features" class="wrap split">
+    <div class="feature-list">
+      <div class="eyebrow">Features</div>
+      <h2>Leave your phone <br>in your pocket.</h2>
+      <div id="options"></div>
+    </div>
+    <div class="gallery">
+      <button id="enlarge" aria-label="Open full-size screenshot">
+        <img id="screen" loading="lazy" src="calls.png" width="1720" height="1280" alt="Call history">
+        <span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+      </button>
+    </div>
+  </section>
+  <section id="install">
+    <div class="wrap split">
+      <div class="install-copy">
+        <div class="eyebrow">Installation</div>
+        <h2>Get Deskring</h2>
+        <p id="releaseinfo">The first Linux release is coming soon. Choose your distribution to preview the installation steps.</p>
+        <p class="note">You’ll need a Linux computer with Bluetooth and an Android phone. So far, calls with a real phone have been tested only on Ubuntu.</p>
+        <a id="source" hidden href="https://github.com/petrandr/deskring" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </div>
+      <div class="setup">
+        <label for="distro">Linux distribution</label>
+        <div class="select"><select id="distro">
+          <option value="ubuntu">Ubuntu 26.04</option><option value="older">Ubuntu 24.04</option><option value="debian">Debian 13</option>
+          <option value="fedora">Fedora 43 or newer</option><option value="suse">openSUSE Tumbleweed</option><option value="arch">Arch Linux / Manjaro</option>
+        </select></div>
+        <div aria-live="polite">
+          <p id="notice" hidden></p>
+          <p id="filename"></p>
+          <a class="button primary" href="https://github.com/petrandr/deskring/releases/latest" id="download" hidden>Download</a>
+          <p id="instruction"></p>
+          <div class="terminal"><code id="command"></code><button id="copycmd" hidden aria-label="Copy install command"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+          <span id="copymsg" role="status"></span>
+          <p id="post"></p>
+        </div>
+        <details><summary>Pair your phone</summary><p>Open Deskring and keep your phone’s Bluetooth settings open. Follow the pairing prompts and allow access to contacts, call history and messages. Log out of Linux and back in once so Deskring can use the built-in microphone.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="wrap split" id="faq">
+    <h2>Frequently asked <br>questions</h2>
+    <div class="answers">
+      <details><summary>Do I need an app on my phone?</summary><p>Calls, contacts and SMS work directly over Bluetooth. For app notifications, install KDE Connect on Android and connect both devices to the same network. Open Notifications in Deskring and choose Connect phone. Quit KDE Connect or GSConnect on the computer first.</p></details>
+      <details><summary>Does Deskring work with an iPhone?</summary><p>iPhone support is experimental. In an early test, the phone paired and placed a call, but the caller’s audio didn’t reach the computer. App notifications require Android.</p></details>
+      <details><summary>What does Deskring save on my computer?</summary><p>Contacts, messages, call history and notifications stay in memory while Deskring runs. Settings, callback reminders and any recordings you choose to make stay in your local user account. Call recording is off by default.</p></details>
+      <details><summary>Can I close the window and still get calls?</summary><p>Yes. Close the window to keep Deskring running in the background. Choosing Quit stops alerts. Turn on Start at login in Preferences to launch it automatically.</p></details>
+      <details><summary>Can I use Bluetooth headphones?</summary><p>Yes, although some adapters struggle to handle the phone and headphones at once. If audio breaks up, use the computer’s speakers and built-in microphone. Ubuntu 24.04 has an additional headset limitation described in the installation steps.</p></details>
+      <details><summary>Do calls and texts cost anything?</summary><p>Deskring is free. Calls and SMS use your phone’s existing mobile plan, so your carrier’s usual rates apply.</p></details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="#top"><img src="icon.svg" width="34" height="34" alt="">Deskring</a><span>© 2026 Petros Andreou</span>
+  <a href="https://ko-fi.com/petrosandreou" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#heart"/></svg>Support on Ko-fi</a>
+</div></footer>
+<dialog id="tour" aria-labelledby="slide-title">
+  <div class="tour-bar"><strong id="slide-title"></strong><button aria-label="Close tour" id="exit"><svg><use href="#close"/></svg></button></div>
+  <div class="stage"><img id="slide" alt=""></div>
+  <div class="caption"><p id="slide-copy"></p></div>
+  <div class="controls"><button id="prev">Previous</button><span id="count" aria-live="polite"></span><button id="next">Next</button></div>
+</dialog>
+</body>
+</html>
