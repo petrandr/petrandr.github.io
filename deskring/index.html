@@ -17,7 +17,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="alpine.webp" as="image">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=repo1">
   <script defer src="site.js"></script>
 </head>
 <body id="top">
@@ -84,7 +84,7 @@
       <div class="install-copy">
         <div class="eyebrow">Installation</div>
         <h2>Get Deskring</h2>
-        <p id="releaseinfo">Choose your distribution to get the latest Linux release and installation instructions.</p>
+        <p id="releaseinfo">Install from the Deskring repository to get updates with your system. Direct downloads are available for all supported distributions.</p>
         <p class="note">You’ll need a Linux computer with Bluetooth and an Android phone. So far, calls with a real phone have been tested only on Ubuntu.</p>
         <a id="source" href="https://github.com/petrandr/deskring" target="_blank" rel="noopener noreferrer">View on GitHub</a>
       </div>
@@ -94,14 +94,26 @@
           <option value="ubuntu">Ubuntu 26.04</option><option value="older">Ubuntu 24.04</option><option value="debian">Debian 13</option>
           <option value="fedora">Fedora 43 or newer</option><option value="suse">openSUSE Tumbleweed</option><option value="arch">Arch Linux / Manjaro</option>
         </select></div>
+        <div class="methods" id="methods" role="group" aria-label="Installation method" hidden>
+          <label><input type="radio" name="method" value="repository" checked><span>Package repository</span></label>
+          <label><input type="radio" name="method" value="direct"><span>Direct download</span></label>
+        </div>
         <div aria-live="polite">
           <p id="notice" hidden></p>
-          <p id="filename"></p>
-          <a class="button primary" href="https://github.com/petrandr/deskring/releases/latest" id="download">Browse release files</a>
-          <p id="instruction"></p>
-          <div class="terminal"><code id="command"></code><button id="copycmd" hidden aria-label="Copy install command"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+          <div id="repository" hidden>
+            <p class="step">Add the Deskring repository</p>
+            <div class="terminal"><code id="addcmd"></code><button class="copycmd" data-copy="addcmd" aria-label="Copy repository command" title="Copy repository command"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+          </div>
+          <div id="direct">
+            <p id="filename"></p>
+            <a class="button primary" href="https://github.com/petrandr/deskring/releases/latest" id="download">Browse release files</a>
+          </div>
+          <p id="instruction" class="step"></p>
+          <div class="terminal" id="install-terminal" hidden><code id="command"></code><button class="copycmd" data-copy="command" id="copycmd" aria-label="Copy install command" title="Copy install command"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
           <span id="copymsg" role="status"></span>
           <p id="post"></p>
+          <p id="direct-update" hidden>For updates, download and install the newer package the same way.</p>
+          <noscript><a href="https://github.com/petrandr/deskring#install">Read the installation instructions on GitHub</a></noscript>
         </div>
         <details><summary>Pair your phone</summary><p>Open Deskring and keep your phone’s Bluetooth settings open. Follow the pairing prompts and allow access to contacts, call history and messages. Log out of Linux and back in once so Deskring can use the built-in microphone.</p></details>
       </div>

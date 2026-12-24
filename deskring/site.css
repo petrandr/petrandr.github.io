@@ -82,10 +82,24 @@ select{appearance:none;background:white;width:100%;border:1px solid #b9c9c0;bord
 .select:after{content:'';position:absolute;right:20px;top:38%;width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
 .setup p{margin:14px 0;overflow-wrap:anywhere}
 .setup #notice{border-left:3px solid #dd9d46;padding-left:14px;color:#704d1a}
-#filename{font-weight:700;color:var(--ink)}
+#filename,.setup .step{font-weight:700;color:var(--ink)}
+.setup .step{margin:18px 0 8px}
+.methods{display:grid;grid-template-columns:1fr 1fr;padding:4px;gap:4px;border-radius:12px;background:#edf3ef}
+.methods label{display:flex;position:relative;cursor:pointer}
+.methods input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.methods span{display:grid;place-items:center;min-height:44px;width:100%;padding:7px 5px;text-align:center;border-radius:9px;color:var(--muted);font-size:.96rem;line-height:1.25}
+.methods input:checked+span{background:white;color:var(--dark);box-shadow:0 1px 5px #11292224}
+.methods input:focus-visible+span{outline:3px solid #166ed8;outline-offset:1px}
+.methods input:hover+span{color:var(--dark)}
+#direct-update{font-size:.95rem}
+@media(min-width:761px){.setup{padding-inline:clamp(20px,2.2vw,34px)}}
+@media(max-width:480px){.methods span{font-size:.9rem}.setup .terminal{padding:10px 12px;gap:6px}}
 .terminal{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#112922;color:#dcffea;border-radius:9px;padding:14px 16px}
-code{font-size:.92rem;overflow-wrap:anywhere}
-#copycmd{color:#fff;padding:4px;display:flex}
+code{font-size:.875rem;overflow-wrap:anywhere}
+.copycmd{display:grid;place-items:center;color:#fff;flex:none;width:36px;height:36px;border-radius:6px}
+.copycmd:hover{background:#ffffff24}
+.copycmd.copied{color:#85efba}
+.terminal code{min-width:0;white-space:pre-wrap;user-select:all}
 #copymsg{font-size:.9rem;color:var(--dark)}
 .setup details{margin-top:20px;border-top:1px solid var(--line)}
 .setup summary{padding-bottom:0;font-size:1rem}

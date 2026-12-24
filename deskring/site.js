@@ -92,53 +92,91 @@ chooseFeature(selected);
 
 const deb={file:'deskring_VERSION_all.deb',command:'sudo apt install',match:/^deskring_(?!.*ubuntu24\.04)[0-9][\w.+~-]*_all\.deb$/};
 const rpm={file:'deskring-VERSION-1.noarch.rpm',command:'sudo dnf install',match:/^deskring-[0-9][\w.+~-]*\.noarch\.rpm$/};
+const baseURL='https://petrandr.github.io/deskring';
+const aptSource=(name='deskring.sources')=>[
+  'sudo wget -O /etc/apt/sources.list.d/deskring.sources '+baseURL+'/apt/'+name,
+  'sudo apt update && sudo apt install deskring'
+];
+const rpmSource=baseURL+'/rpm/deskring.repo';
 const distros={
-  ubuntu:deb, debian:deb,
-  older:{...deb,file:'deskring_VERSION.ubuntu24.04_all.deb',match:/^deskring_[0-9][\w.+~-]*\.ubuntu24\.04_all\.deb$/,
+  ubuntu:{...deb,repository:aptSource()},
+  debian:{...deb,repository:aptSource()},
+  older:{...deb,repository:aptSource('deskring-ubuntu24.04.sources'),
+    file:'deskring_VERSION.ubuntu24.04_all.deb',match:/^deskring_[0-9][\w.+~-]*\.ubuntu24\.04_all\.deb$/,
     note:'On Ubuntu 24.04, Deskring switches system-wide Bluetooth calls to oFono. Bluetooth headset microphones may stop working. Removing Deskring and restarting reverses this change.',
     after:'Restart your computer after installation, then open Deskring.'},
-  fedora:rpm,
-  suse:{...rpm,command:'sudo zypper install --allow-unsigned-rpm',note:'Use only the official package. This command permits an unsigned RPM. To receive Android notifications, allow KDE Connect through your firewall.'},
-  arch:{file:'deskring-VERSION-1-any.pkg.tar.zst',match:/^deskring-[0-9][\w.+~-]*-any\.pkg\.tar\.zst$/,command:'sudo pacman -U',after:'Enable Bluetooth if needed with sudo systemctl enable --now bluetooth, then open Deskring.'}
+  fedora:{...rpm,repository:['sudo dnf config-manager addrepo --from-repofile='+rpmSource,'sudo dnf install deskring']},
+  suse:{...rpm,repository:['sudo zypper addrepo --refresh '+rpmSource,'sudo zypper install deskring'],
+    command:'sudo zypper install --allow-unsigned-rpm',
+    directNote:'Use only the official package. This command permits an unsigned RPM.',
+    after:'Open Deskring. To receive Android notifications, allow KDE Connect through your firewall.'},
+  arch:{file:'deskring-VERSION-1-any.pkg.tar.zst',match:/^deskring-[0-9][\w.+~-]*-any\.pkg\.tar\.zst$/,
+    command:'sudo pacman -U',after:'Enable Bluetooth if needed with sudo systemctl enable --now bluetooth, then open Deskring.'}
 };
-let release=null;
+let release={assets:[]};
 const repo='https://github.com/petrandr/deskring';
+const method=()=>$('#methods input:checked').value;
+let copiedTimer;
+function clearCopy(){
+  clearTimeout(copiedTimer);
+  $('#copymsg').textContent='';
+  document.querySelectorAll('.copycmd').forEach(button=>button.classList.remove('copied'));
+}
 function refreshInstall(){
   const cfg=distros[$('#distro').value];
-  const asset=release?.assets.find(a=>cfg.match.test(a.name)&&a.browser_download_url?.startsWith(repo+'/releases/download/')&&a.browser_download_url.endsWith('/'+a.name));
+  const useRepo=Boolean(cfg.repository)&&method()==='repository';
+  $('#methods').hidden=!cfg.repository;
+  $('#repository').hidden=!useRepo;
+  $('#direct').hidden=useRepo;
+  $('#direct-update').hidden=useRepo;
+  $('#install-terminal').hidden=false;
+  const note=cfg.note||(!useRepo&&cfg.directNote)||'';
+  $('#notice').hidden=!note;
+  $('#notice').textContent=note;
+  $('#post').textContent=cfg.after||'Open Deskring from your applications menu.';
+  clearCopy();
+  if(useRepo){
+    $('#addcmd').textContent=cfg.repository[0];
+    $('#instruction').textContent='Install Deskring';
+    $('#command').textContent=cfg.repository[1];
+    $('#copycmd').hidden=false;
+    return;
+  }
+  const asset=release.assets.find(a=>cfg.match.test(a.name)&&a.browser_download_url?.startsWith(repo+'/releases/download/')&&a.browser_download_url.endsWith('/'+a.name));
   const filename=asset?asset.name:cfg.file;
-  $('#notice').hidden=!cfg.note;
-  $('#notice').textContent=cfg.note||'';
   $('#filename').textContent=(asset?'Package: ':'Expected package: ')+filename;
-  $('#download').hidden=!release;
   $('#download').href=asset?.browser_download_url||repo+'/releases/latest';
   $('#download').textContent=asset?'Download .'+filename.split(/(?:_all|noarch|any)\./).pop():'Browse release files';
-  $('#instruction').textContent=asset?'Run this in your download folder.':(release?'Find the package in the release files. ':'')+'Replace VERSION with the version in the downloaded filename and run this from its folder.';
+  $('#instruction').textContent=asset?'Run this in your download folder':'Find the package in the release files. Replace VERSION with the version in the downloaded filename and run this from its folder.';
   $('#command').textContent=cfg.command+' ./'+filename;
   $('#copycmd').hidden=!asset;
-  $('#copymsg').textContent='';
-  $('#post').textContent=cfg.after||'Open Deskring from your applications menu.';
 }
-$('#copycmd').onclick=async()=>{
-  try{
-    await navigator.clipboard.writeText($('#command').textContent);
-    $('#copymsg').textContent='Command copied.';
-  }catch{
-    const range=document.createRange();range.selectNodeContents($('#command'));
-    window.getSelection().removeAllRanges();window.getSelection().addRange(range);
-    $('#copymsg').textContent='Command selected. Use your device’s copy action.';
-  }
-};
-$('#distro').onchange=refreshInstall;
-refreshInstall();
-// Prefer the public release list published with the signed feeds. Visitors
-// can still use the Releases page if the live API is unavailable.
-async function checkRelease(){
-  $('#availability').textContent='Available for Linux';
-  $('#releaseinfo').textContent='Choose your distribution to get the latest Linux release and installation instructions.';
-  $('#source').hidden=false;
-  release={assets:[]};
+document.querySelectorAll('.copycmd').forEach(button=>{
+  button.onclick=async()=>{
+    clearCopy();
+    const code=document.getElementById(button.dataset.copy);
+    const command=code.textContent;
+    try{
+      await navigator.clipboard.writeText(command);
+      if(command!==code.textContent)return;
+      button.classList.add('copied');
+      $('#copymsg').textContent=button.dataset.copy==='addcmd'?'Repository command copied.':'Install command copied.';
+      copiedTimer=setTimeout(clearCopy,2600);
+    }catch{
+      const range=document.createRange();range.selectNodeContents(code);
+      window.getSelection().removeAllRanges();window.getSelection().addRange(range);
+      $('#copymsg').textContent='Command selected. Use your device’s copy action.';
+    }
+  };
+});
+$('#distro').onchange=()=>{
+  $('#methods input[value="repository"]').checked=true;
   refreshInstall();
+};
+$('#methods').onchange=refreshInstall;
+refreshInstall();
+// Repository setup works even when release metadata is unavailable.
+async function checkRelease(){
   for(const endpoint of ['release.json','https://api.github.com/repos/petrandr/deskring/releases/latest']){
     try{
       const response=await fetch(endpoint,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6000)});
@@ -146,7 +184,7 @@ async function checkRelease(){
       const data=await response.json();
       if(data.prerelease||data.draft||!Array.isArray(data.assets)||!data.html_url?.startsWith(repo+'/releases/tag/'))continue;
       release=data;
-      refreshInstall();
+      if(!$('#direct').hidden)refreshInstall();
       return;
     } catch { /* Continue to the public fallback. */ }
   }
