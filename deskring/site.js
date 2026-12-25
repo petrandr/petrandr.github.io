@@ -25,10 +25,18 @@ const slides = [
 ];
 let position=0, selected=3;
 const dialog=$('#tour'), slide=$('#slide'), stage=$('.stage');
-function showSlide(n){
+const slideStatus=$('#slide-status'), slideMessage=$('#slide-message'), retrySlide=$('#retry-slide');
+let slideRequest=0;
+async function showSlide(n){
+  const request=++slideRequest;
   position=n;
   const [file,title,description]=slides[n];
   stage.classList.remove('zoom');
+  slide.hidden=true;
+  retrySlide.hidden=true;
+  slideStatus.hidden=false;
+  slideStatus.classList.add('loading');
+  slideMessage.textContent='Loading image…';
   slide.classList.toggle('portrait',file==='call'||file==='incoming');
   slide.src=file+'.png';
   slide.alt=title+' in Deskring';
@@ -37,7 +45,21 @@ function showSlide(n){
   $('#count').textContent=(n+1)+' / '+slides.length;
   $('#prev').disabled=n===0;
   $('#next').textContent=n===slides.length-1?'Done':'Next';
+  // Only the most recent navigation can change the visible image or its status.
+  try{
+    await slide.decode();
+  }catch{
+    if(request!==slideRequest)return;
+    slideStatus.classList.remove('loading');
+    slideMessage.textContent='Couldn’t load image.';
+    retrySlide.hidden=false;
+    return;
+  }
+  if(request!==slideRequest)return;
+  slideStatus.hidden=true;
+  slide.hidden=false;
 }
+retrySlide.onclick=()=>showSlide(position);
 function openTour(index){
   showSlide(index);
   dialog.showModal();

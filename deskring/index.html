@@ -17,7 +17,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="alpine.webp" as="image">
-  <link rel="stylesheet" href="site.css?v=repo1">
+  <link rel="stylesheet" href="site.css?v=tour2">
   <script defer src="site.js"></script>
 </head>
 <body id="top">
@@ -137,7 +137,13 @@
 </div></footer>
 <dialog id="tour" aria-labelledby="slide-title">
   <div class="tour-bar"><strong id="slide-title"></strong><button aria-label="Close tour" id="exit"><svg><use href="#close"/></svg></button></div>
-  <div class="stage"><img id="slide" alt=""></div>
+  <div class="stage">
+    <img id="slide" alt="" hidden>
+    <div id="slide-status" role="status" hidden>
+      <span id="slide-message"></span>
+      <button id="retry-slide" hidden>Retry</button>
+    </div>
+  </div>
   <div class="caption"><p id="slide-copy"></p></div>
   <div class="controls"><button id="prev">Previous</button><span id="count" aria-live="polite"></span><button id="next">Next</button></div>
 </dialog>
