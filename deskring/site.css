@@ -106,6 +106,8 @@ code{font-size:.875rem;overflow-wrap:anywhere}
 summary{list-style:none}
 summary::-webkit-details-marker{display:none}
 #faq{align-items:start}
+.help p{margin-top:12px;color:var(--muted)}.help h2+p{margin-top:24px}
+.help a{font-weight:bold;color:var(--dark);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 .answers details{border-bottom:1px solid var(--line)}
 .answers details:first-child summary{padding-top:0}
 footer{border-top:1px solid var(--line)}
