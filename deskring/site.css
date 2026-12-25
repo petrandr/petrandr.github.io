@@ -126,6 +126,8 @@ html:has(dialog[open]){overflow:hidden}
 #slide-status.loading::before{content:'';flex:none;width:18px;height:18px;border:3px solid #cfe7d9;border-top-color:var(--green);border-radius:50%;animation:tour-spin .75s linear infinite}
 #retry-slide{color:var(--dark);text-decoration:underline;text-underline-offset:3px;padding:4px}
 @keyframes tour-spin{to{transform:rotate(360deg)}}
+@keyframes tour-loader-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){#slide-status.loading{animation:tour-loader-in .12s ease .12s backwards}}
 @media(prefers-reduced-motion:reduce){#slide-status.loading::before{animation:none}}
 .stage.zoom{display:block;overflow:auto}
 .stage.zoom img{max-width:none;max-height:none;width:1100px;cursor:zoom-out}

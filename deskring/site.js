@@ -58,6 +58,9 @@ async function showSlide(n){
   if(request!==slideRequest)return;
   slideStatus.hidden=true;
   slide.hidden=false;
+  if(window.matchMedia('(prefers-reduced-motion: no-preference)').matches){
+    slide.animate([{opacity:0},{opacity:1}],{duration:360,easing:'ease-in-out'});
+  }
 }
 retrySlide.onclick=()=>showSlide(position);
 function openTour(index){
