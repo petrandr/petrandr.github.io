@@ -21,7 +21,8 @@ const slides = [
   ['keypad','Dial a number','Use the keypad to dial a new number through your phone, or call someone from your contacts.'],
   ['messages','Text messages','Read and send SMS with your keyboard. Messages you open on your desktop are marked as read on your phone.'],
   ['notifications','Android notifications','Pair KDE Connect on Android over your local network to see, dismiss and reply to supported notifications.'],
-  ['home-dark','Light and dark modes','Choose your preferred appearance during setup. Lock Deskring with a passcode to hide your messages and contacts while you’re away.']
+  ['lock','Privacy and quiet time','Lock Deskring with a passcode to hide your messages and contacts while you’re away. You can still answer incoming calls. Turn on Do not disturb for a while or set a daily schedule.'],
+  ['home-dark','Light and dark modes','Choose your preferred appearance during setup.']
 ];
 let position=0, selected=3;
 const dialog=$('#tour'), slide=$('#slide'), stage=$('.stage');
@@ -90,7 +91,7 @@ slide.onclick=e=>{
     stage.scrollTop=slide.height*y-stage.clientHeight/2;
   }
 };
-const panels=[3,5,6,7];
+const panels=[3,5,6,7,8];
 function chooseFeature(index){
   selected=index;
   document.querySelectorAll('.feature').forEach((item,i)=>{
@@ -108,7 +109,7 @@ for(const index of panels){
   button.textContent=slides[index][1];
   copy.id='about-'+index;
   button.setAttribute('aria-controls',copy.id);
-  copy.textContent=index===3?'Take calls through your computer’s mic and speakers. Set reminders for missed calls and Deskring clears them once you’ve spoken.':slides[index][2];
+  copy.textContent=index===3?'Take calls through your computer’s mic and speakers. Your music pauses during calls. Set reminders for missed calls and Deskring clears them once you’ve spoken.':slides[index][2];
   button.onclick=()=>chooseFeature(index);
   item.append(button,copy);
   $('#options').append(item);
