@@ -69,7 +69,21 @@ function openTour(index){
   dialog.showModal();
   dialog.scrollTop=0;
 }
-$('#start').onclick=()=>openTour(0);
+const demo=$('#demo'), video=$('#demo-video');
+$('#start').onclick=()=>{
+  demo.showModal();
+  video.currentTime=0;
+  video.play().catch(()=>{ /* The controls are there to start it by hand. */ });
+};
+video.onerror=()=>{$('#demo-note').textContent='Couldn’t load the video.'};
+demo.onclose=()=>video.pause();
+$('#demo-exit').onclick=()=>demo.close();
+$('#demo-shots').onclick=()=>{demo.close();openTour(0)};
+demo.onclick=e=>{
+  if(e.target!==demo)return;
+  const r=demo.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)demo.close();
+};
 $('.showcase').onclick=e=>openTour(e.target.matches('.incoming')?1:0);
 $('#enlarge').onclick=()=>openTour(selected);
 $('#next').onclick=()=>position===slides.length-1?dialog.close():showSlide(position+1);

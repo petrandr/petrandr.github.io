@@ -19,7 +19,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="alpine.webp" as="image">
-  <link rel="stylesheet" href="site.css?v=tour3">
+  <link rel="stylesheet" href="site.css?v=demo1">
   <script defer src="site.js"></script>
 </head>
 <body id="top">
@@ -138,6 +138,11 @@
   <a class="brand" href="#top"><img src="icon.svg" width="34" height="34" alt="">Deskring</a><span>© 2026 <a href="https://www.petrosandreou.com/" style="display:inline;font-weight:inherit;text-decoration:underline;text-underline-offset:3px" target="_blank" rel="noopener noreferrer">Petros Andreou</a></span>
   <a href="https://ko-fi.com/petrosandreou" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#heart"/></svg>Support on Ko-fi</a>
 </div></footer>
+<dialog id="demo" aria-labelledby="demo-title">
+  <div class="tour-bar"><strong id="demo-title">Deskring in under a minute</strong><button aria-label="Close video" id="demo-exit"><svg><use href="#close"/></svg></button></div>
+  <video id="demo-video" src="demo.mp4" width="1920" height="1080" controls playsinline preload="none" aria-label="Deskring demo with music and on-screen captions, no speech"></video>
+  <div class="controls"><p id="demo-note">Shown with demo data.</p><button id="demo-shots">View screenshots</button></div>
+</dialog>
 <dialog id="tour" aria-labelledby="slide-title">
   <div class="tour-bar"><strong id="slide-title"></strong><button aria-label="Close tour" id="exit"><svg><use href="#close"/></svg></button></div>
   <div class="stage">
